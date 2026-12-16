@@ -1,0 +1,6 @@
+.git
+vendor
+var
+.env.local
+tests
+backups

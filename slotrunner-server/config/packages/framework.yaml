@@ -1,0 +1,30 @@
+framework:
+    secret: '%env(APP_SECRET)%'
+    session: false
+    php_errors: { log: true }
+    http_method_override: false
+    trusted_proxies: '%env(TRUSTED_PROXIES)%'
+    trusted_headers: [x-forwarded-for, x-forwarded-proto]
+    lock: '%env(LOCK_DSN)%'
+    http_client:
+        default_options: { timeout: 5, max_duration: 8, max_redirects: 0 }
+    validation: { email_validation_mode: html5 }
+
+    # Every limit in one place. "ip" ones are per address (per /64 in IPv6), the others per player.
+    rate_limiter:
+        ip: { policy: sliding_window, limit: 240, interval: '1 minute' }
+        register: { policy: sliding_window, limit: 5, interval: '1 hour' }
+        bad_token: { policy: sliding_window, limit: 30, interval: '10 minutes' }
+        read: { policy: token_bucket, limit: 60, rate: { interval: '1 second', amount: 1 } }
+        write: { policy: token_bucket, limit: 15, rate: { interval: '6 seconds', amount: 1 } }
+        search: { policy: token_bucket, limit: 15, rate: { interval: '4 seconds', amount: 1 } }
+        message: { policy: sliding_window, limit: 5, interval: '10 minutes' }
+        report: { policy: sliding_window, limit: 10, interval: '1 hour' }
+        mod_write: { policy: token_bucket, limit: 20, rate: { interval: '5 seconds', amount: 1 } }
+        # All players of one mod together, so a mod with a bug can't take the server down.
+        mod_total: { policy: sliding_window, limit: 1200, interval: '1 minute' }
+        steam: { policy: sliding_window, limit: 12, interval: '1 hour' }
+
+when@test:
+    framework:
+        test: true

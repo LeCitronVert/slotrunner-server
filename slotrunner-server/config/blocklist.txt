@@ -1,0 +1,8 @@
+# Words refused in names, bios and café messages: one per line, lowercase, no accents. "#" starts a comment.
+# Matched on whole words, after undoing the usual tricks (accents, l33t digits, l.e.t.t.e.r.s, repeeeated letters).
+# End a line with * to also match longer words starting with it.
+#
+# Empty on purpose: which words are unacceptable depends on the languages and people of your server. Public lists such as
+# https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words are a starting point (remove what your
+# community is fine with: this is a game about swearing at slot machines).
+# Keep your additions in blocklist.local.txt, which isn't committed.

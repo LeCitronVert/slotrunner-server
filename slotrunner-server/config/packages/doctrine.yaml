@@ -1,0 +1,17 @@
+doctrine:
+    dbal:
+        url: '%env(resolve:DATABASE_URL)%'
+        use_savepoints: true
+    orm:
+        auto_generate_proxy_classes: true
+        naming_strategy: doctrine.orm.naming_strategy.underscore_number_aware
+        auto_mapping: false
+        mappings:
+            App: { type: attribute, is_bundle: false, dir: '%kernel.project_dir%/src/Entity', prefix: 'App\Entity' }
+
+when@prod:
+    doctrine:
+        orm: { auto_generate_proxy_classes: false }
+
+doctrine_migrations:
+    migrations_paths: { 'App\Migrations': '%kernel.project_dir%/migrations' }

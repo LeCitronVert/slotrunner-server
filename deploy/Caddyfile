@@ -1,0 +1,14 @@
+{
+	admin off
+	persist_config off
+	frankenphp
+}
+
+# Plain HTTP on 8080: put it behind the reverse proxy that has your certificate.
+:8080 {
+	root * /app/public
+	request_body {
+		max_size 64KB
+	}
+	php_server
+}

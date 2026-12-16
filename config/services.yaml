@@ -1,0 +1,24 @@
+imports: [{ resource: mods.yaml }]
+
+parameters:
+    app.blocklists: ['%kernel.project_dir%/config/blocklist.txt', '%kernel.project_dir%/config/blocklist.local.txt']
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        bind:
+            string $serverName: '%env(FUNPAK_NAME)%'
+            string $serverMotd: '%env(FUNPAK_MOTD)%'
+            string $registration: '%env(REGISTRATION)%'
+            string $modDataMode: '%env(MOD_DATA)%'
+            string $steamKey: '%env(STEAM_WEB_API_KEY)%'
+            string $steamAppId: '%env(STEAM_APP_ID)%'
+            array $blocklists: '%app.blocklists%'
+            array $mods: '%app.mods%'
+            int $modPlayerBytes: '%app.mods.player_bytes%'
+            array $modDefaults: '%app.mods.default%'
+
+    App\:
+        resource: ../src/
+        exclude: [../src/Entity/, ../src/Input/, ../src/Kernel.php]

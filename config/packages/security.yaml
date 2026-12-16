@@ -1,0 +1,12 @@
+security:
+    firewalls:
+        dev: { pattern: ^/_(profiler|wdt)/, security: false }
+        api:
+            pattern: ^/api/
+            stateless: true
+            access_token: { token_handler: App\Security\TokenHandler, failure_handler: App\Security\AuthFailure }
+            entry_point: App\Security\AuthFailure
+    access_control:
+        - { path: ^/api/v1/info$, roles: PUBLIC_ACCESS }
+        - { path: ^/api/v1/players$, methods: [POST], roles: PUBLIC_ACCESS }
+        - { path: ^/api/, roles: ROLE_PLAYER }

@@ -1,0 +1,37 @@
+# The server, its database and a daily cleanup. Settings come from .env.local (see README.md):
+#   docker compose --env-file .env.local up -d --build
+# Names are long on purpose: on a machine with other containers, plain "app" or "db" could answer for somebody else's.
+x-funpak: &funpak
+  image: slotrunner-funpak:latest
+  restart: unless-stopped
+  environment:
+    APP_SECRET: ${APP_SECRET:?set it in .env.local}
+    DATABASE_URL: postgresql://slotrunner:${DB_PASSWORD:?set it in .env.local}@funpak-db:5432/slotrunner?serverVersion=17&charset=utf8
+    FUNPAK_NAME: ${FUNPAK_NAME:-A Slotrunner community server}
+    FUNPAK_MOTD: ${FUNPAK_MOTD:-}
+    REGISTRATION: ${REGISTRATION:-open}
+    MOD_DATA: ${MOD_DATA:-open}
+    STEAM_WEB_API_KEY: ${STEAM_WEB_API_KEY:-}
+    STEAM_APP_ID: ${STEAM_APP_ID:-}
+    # The reverse proxy reaches the app from Docker's private networks. Not TRUSTED_PROXIES: .env has the one for a setup without Docker.
+    TRUSTED_PROXIES: ${DOCKER_TRUSTED_PROXIES:-127.0.0.1,172.16.0.0/12,192.168.0.0/16}
+
+name: slotrunner-funpak
+services:
+  funpak:
+    <<: *funpak
+    build: .
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on: { funpak-db: { condition: service_healthy } }
+  funpak-purge:
+    <<: *funpak
+    entrypoint: ["sh", "-c", "while :; do php bin/console app:purge || true; sleep 86400; done"]
+    healthcheck: { disable: true }
+    depends_on: { funpak: { condition: service_healthy } }
+  funpak-db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment: { POSTGRES_USER: slotrunner, POSTGRES_DB: slotrunner, POSTGRES_PASSWORD: "${DB_PASSWORD}" }
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U slotrunner"], interval: 5s, retries: 20 }
+volumes: { db: {} }

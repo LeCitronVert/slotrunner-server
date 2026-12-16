@@ -1,0 +1,11 @@
+# Storage given to mods (ids are those of their mod.json). With MOD_DATA=open, mods that aren't listed get the default.
+parameters:
+    app.mods.default: { keys: 16, value_bytes: 4096, total_bytes: 20000000 }
+    # What one player may store, all mods together (mod ids are free to make up).
+    app.mods.player_bytes: 1000000
+    app.mods: {}
+    # Replace the {} above with entries like these:
+    # A mod you trust with more:
+    #    some_mod: { keys: 64, value_bytes: 16384, total_bytes: 200000000 }
+    # A mod you don't want here at all:
+    #    other_mod: false

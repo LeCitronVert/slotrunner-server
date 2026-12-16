@@ -1,0 +1,9 @@
+# Added by deploy.sh: no port on the machine, Caddy reaches the server through the network they share.
+services:
+  funpak:
+    ports: !reset []
+    networks:
+      default: {}
+      caddy: { aliases: [slotrunner-funpak] }
+networks:
+  caddy: { external: true, name: "${CADDY_NETWORK:?}" }

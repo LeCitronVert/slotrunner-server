@@ -93,6 +93,29 @@ final class ApiTest extends ApiTestCase
         $this->addToAssertionCount(2);
     }
 
+    public function testTheDefaultBlocklistLeavesOrdinaryTextAlone(): void
+    {
+        $policy = new \App\Moderation\TextPolicy([\dirname(__DIR__).'/config/blocklist.txt']);
+        foreach ([
+            // Swearing is fine, and so is being yourself.
+            'Fuck this fucking duck, what a cunt', 'putain de merde, quel connard ce canard', 'caralho, que merda de pato, porra', 'enby, twink, dyke, queer and proud',
+            // Innocent words that look like slurs, in all three languages and a few names.
+            'Je suis en retard, c\'est râpé', 'Un fagot et un pédalo', 'ele pede mais uma ficha', 'kkkkkkk perdi tudo kkk', 'um homem negro e um gato preto', 'My Maine Coon is called Shota',
+            'raccoon snigger Nigeria Niger spice suspicious Japan Pakistan', 'therapist grape drape', 'mettre du fromage râpé', 'violet violon', 'Travelodge', 'Scunthorpe', 'finger flagged stagger',
+            'Heilbronn', 'Amazing grazing', 'pedestrian pédagogue pedal', 'I a m s p i n n i n g',
+        ] as $text) {
+            $policy->check($text);
+        }
+        foreach (['n1gg3r', 'N.i.g.g.a', 'niiiigger', 'FAGGOTS', 'bougnoule', 'Bougnoulé', 'néonazi', 'Hitl3r', 'pédophile', 'pedófilo', 'traveco', 'k i k e'] as $text) {
+            try {
+                $policy->check($text);
+                self::fail("$text went through");
+            } catch (\App\Http\ApiError $e) {
+                self::assertSame('text_rejected', $e->errorCode);
+            }
+        }
+    }
+
     public function testSearchIsAPrefixAndTakesWildcardsLiterally(): void
     {
         $me = $this->player('Searcher');

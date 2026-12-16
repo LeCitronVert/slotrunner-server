@@ -48,10 +48,13 @@ php bin/console doctrine:migrations:migrate --no-interaction
 Point the web server at `public/`, everything going to `index.php`.
 
 - **Behind a proxy, check `TRUSTED_PROXIES`.** Wrong, and every player shares one rate limit, or anyone can pretend to be another address.
-- **Fill `config/blocklist.local.txt`.** The word list is empty when you get it.
+- **Add your own words to `config/blocklist.local.txt`.** The default list refuses slurs and the like in English, French and Portuguese, not swearing.
 - **Run the cleanup daily**: `php bin/console app:purge`. With Docker it's done for you.
 - **Read the reports**: `php bin/console app:reports`.
 - Rate limits are kept in `var/cache` on the machine. With several machines, point `framework.cache.app` and `LOCK_DSN` at Redis.
+
+Versions of the libraries are fixed by `composer.lock`. Take security updates once in a while, with PHP 8.2 or newer: `composer update`,
+`composer test`, commit, deploy.
 
 ## Moderate
 

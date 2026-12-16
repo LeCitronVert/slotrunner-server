@@ -75,6 +75,7 @@ final class TextPolicy
                     yield $word;
                     yield preg_replace('/(\pL)\1+/u', '$1', $word);
                     yield preg_replace('/(\pL)\1{2,}/u', '$1$1', $word);
+                    yield preg_replace('/(\pL)\1{2,}/u', '$1', $word);
                 }
             }
         }

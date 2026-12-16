@@ -1,8 +1,123 @@
-# Words refused in names, bios and café messages: one per line, lowercase, no accents. "#" starts a comment.
-# Matched on whole words, after undoing the usual tricks (accents, l33t digits, l.e.t.t.e.r.s, repeeeated letters).
-# End a line with * to also match longer words starting with it.
+# Words refused in names, bios and café messages, whoever runs the server: slurs, Nazis, sexual violence, anything about children.
+# Swearing is allowed on purpose: this is a game about swearing at slot machines.
 #
-# Empty on purpose: which words are unacceptable depends on the languages and people of your server. Public lists such as
-# https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words are a starting point (remove what your
-# community is fine with: this is a game about swearing at slot machines).
-# Keep your additions in blocklist.local.txt, which isn't committed.
+# One word per line, lowercase, no accents. "#" starts a comment. End a line with * to also match longer words starting with it.
+# Matched on whole words, after undoing the usual tricks (accents, l33t digits, l.e.t.t.e.r.s, repeeeated letters). Single words only.
+#
+# Put your own in blocklist.local.txt, which isn't committed and isn't overwritten by updates.
+#
+# English picked from https://github.com/dsojevic/profanity-list (MIT, Copyright (c) 2021 David Sojevic), plus French and Portuguese.
+# Every word is checked in every language, so these stay out: retard, rape, fagot, pédé (late, grated, bundle, "asks" in Portuguese),
+# negro (neutral in Portuguese), kkk (Brazilian laughter), coon (a cat), shota (a first name). So do words people use for themselves:
+# enby, twink, dyke, gouine, bicha, queer. Reports are there for the people who use those as insults.
+
+# Racism and antisemitism
+nigg*
+nignog*
+beaner
+beaners
+chinaman
+chinamen
+chingchong
+chink
+chinks
+chinky
+currymuncher*
+darkie
+darkies
+golliwog*
+gook
+gooks
+jigaboo*
+junglebunny
+kike
+kikes
+paki
+pakis
+pikey
+pikeys
+raghead*
+slanteye*
+spearchucker*
+spic
+spics
+towelhead*
+wetback*
+wog
+wogs
+zipperhead*
+bamboula*
+bicot
+bicots
+bougnoul*
+chinetoque*
+crouille*
+negre
+negres
+negresse*
+negrillon*
+niakoue*
+youpin*
+crioulada
+
+# Nazis
+hitler*
+nazi
+nazis
+neonazi*
+heil
+whitepower
+
+# Homophobia, transphobia
+faggot*
+fag
+fags
+fudgepacker*
+shemale*
+tranny
+trannies
+trannie
+tafiole*
+tarlouze*
+travelo
+travelos
+boiola*
+traveco*
+viado
+viados
+
+# Ableism
+retarded
+retardado
+retardados
+retardada
+retardadas
+mongoloid*
+
+# Children
+jailbait
+lolicon*
+shotacon*
+toddlercon*
+nambla
+paedo*
+pedobear
+pedophil*
+pedofil*
+pedocriminel*
+preteen*
+
+# Sexual violence, incest, "kill yourself"
+raped
+rapist*
+raping
+daterape
+violeur*
+estupr*
+incest*
+kys
+
+# Shock sites
+goatse*
+meatspin
+tubgirl

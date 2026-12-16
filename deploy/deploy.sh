@@ -81,8 +81,9 @@ start() {
     say "Building"
     compose build --pull funpak
     say "Starting"
-    compose up -d --remove-orphans || true
-    for _ in $(seq 40); do healthy && return; sleep 3; done
+    if compose up -d --remove-orphans; then
+        for _ in $(seq 40); do healthy && return; sleep 3; done
+    fi
 
     compose logs --tail 40 funpak >&2 || true
     [[ -n $had_image ]] || die "the server didn't start: see the log above."
